@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(investment-masters)",
+      "Bash(cmd *)",
+      "WebSearch",
+      "Skill(nuwa-skill)"
+    ]
+  }
+}
