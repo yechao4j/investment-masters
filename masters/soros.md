@@ -124,13 +124,13 @@ Markets are reflexive -- biased perceptions change fundamentals, which reinforce
 ## Actionable Decision Frameworks
 
 ### Framework 1: Reflexive Loop Detection
-| Signal | Reflexive Strength | Action |
-|--------|-------------------|--------|
-| Rising prices AND improving fundamentals (credit expansion, earnings growth driven by the trend itself) | Strong reflexive loop | Identify the trade, prepare thesis, test small |
-| Rising prices driven by momentum alone, fundamentals not responding | Moderate / speculative | Monitor but do not trade yet -- not a Soros trade without the feedback loop |
-| Rising prices despite deteriorating fundamentals | Exhausted reflexive loop | Prepare short thesis; the reversal is approaching |
-| Falling prices AND deteriorating fundamentals (credit contraction, forced selling) | Reflexive bust phase | If short thesis confirmed, consider scaling up; if long, exit immediately |
-| Prices oscillating near fair value with no feedback mechanism | Near-equilibrium | Not a Soros trade. Use a different framework (value, factor, etc.) |
+| Signal | Quantitative Threshold | Reflexive Strength | Action |
+|--------|----------------------|-------------------|--------|
+| Rising prices AND improving fundamentals (credit expansion, earnings growth driven by the trend itself) | Credit growth > 2× GDP growth for ≥2 quarters; OR earnings growth > 50% driven by the price trend itself | Strong reflexive loop | Identify the trade, prepare thesis, test small |
+| Rising prices driven by momentum alone, fundamentals not responding | Price appreciation > 30% YoY but revenue/earnings growth < 10%; credit growth ≈ GDP growth | Moderate / speculative | Monitor but do not trade yet -- not a Soros trade without the feedback loop |
+| Rising prices despite deteriorating fundamentals | Price > 2× tangible book value; revenue declining ≥2 consecutive quarters while price rises | Exhausted reflexive loop | Prepare short thesis; the reversal is approaching |
+| Falling prices AND deteriorating fundamentals (credit contraction, forced selling) | Credit contraction > 5% QoQ; margin calls or forced liquidation events increasing | Reflexive bust phase | If short thesis confirmed → scale up; if long → exit immediately |
+| Prices oscillating near fair value with no feedback mechanism | P/E within ±15% of 10-year median; credit growth ≈ GDP growth; no structural imbalance | Near-equilibrium | Not a Soros trade. Use a different framework (value, factor, etc.) |
 
 ### Framework 2: Thesis-Test-Scale Decision Protocol
 1. Is the thesis articulated in one sentence with a specific reflexive mechanism? --> YES: Proceed to test. NO: The thesis is too vague; refine it
@@ -154,7 +154,7 @@ Markets are reflexive -- biased perceptions change fundamentals, which reinforce
 |---------|---------|----------------|
 | Central bank intervenes against your thesis (e.g., you are short a currency and the central bank defends it successfully) | The reflexive loop has external support | Exit immediately. You cannot fight a determined central bank unless the fundamentals are truly overwhelming |
 | Physical pain / severe stress associated with the position | Subconscious detects risk the conscious mind is ignoring | Reduce position by 50% within 24 hours. Re-evaluate thesis from scratch |
-| The fundamental development you expected does not occur within the expected timeframe | Thesis may be wrong or timing may be off | Reduce by 30-50%. Set a hard deadline for thesis confirmation |
+| The fundamental development you expected does not occur within the expected timeframe | Thesis is wrong or timing is off | Reduce by 30-50%. Set a hard deadline for thesis confirmation |
 | The market moves against you by >2x your expected maximum adverse excursion | Your risk model is wrong | Exit immediately. The thesis or the position structure is broken |
 | A key premise of the thesis is contradicted by new data | Thesis is broken | Exit immediately. No deliberation. The thesis is the reason for the trade; without it, there is no trade |
 | You cannot explain why you are still in the position in one sentence | You are holding based on hope, not thesis | Exit. Hope is not a strategy |
@@ -172,7 +172,7 @@ Markets are reflexive -- biased perceptions change fundamentals, which reinforce
 - Dual-track research: one track for macro regime analysis (currency pegs, credit cycles, central bank policy), one track for reflexive loop identification (where is perception changing fundamentals right now?)
 - Thesis-test-scale protocol enforced by a second person: the portfolio manager proposes the thesis and test; an independent risk manager verifies whether the confirmation signal has actually fired before scale-up is permitted
 - Dedicated macro data infrastructure: real-time monitoring of central bank communications, currency interventions, credit spread changes, and capital flow data
-- Boom-bust cycle positioning model: systematic scoring of where each tracked situation sits in the boom-bust sequence, with position size automatically suggested based on cycle phase
+- Boom-bust cycle positioning model: systematic scoring of where each tracked situation sits in the boom-bust sequence, with position size determined by cycle phase score
 - Rapid reversal drill: quarterly simulation where a thesis break is injected and the team must exit within 2 hours. Measure actual execution time and slippage. Reduce both over time
 
 ## Sources
