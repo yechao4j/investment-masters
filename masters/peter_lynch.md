@@ -49,11 +49,23 @@ Find tenbaggers by observing the world around you -- buy what you know, verify w
 - **Add on dips if thesis intact**: Volatility is opportunity -- the fundamental thesis determines whether to buy more or sell, not the price movement [1st-T]
 - **Turnover was high**: Lynch turned over the portfolio aggressively, but the core positions were held for years [2nd-L]
 
-### Risk Control / Exit
+### Failure Mode Encoding (if-then fallback table)
+
+| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
+|---|------------------|----------------|--------------------------|
+| F1 | You like a product but haven't checked financials | 🔴 STOP — Run PEG, debt/equity, insider buying checks before buying | If financials don't confirm → walk away; "invest in what you know" ≠ buy what you like |
+| F2 | Stock fits two Lynch categories simultaneously | Re-analyze: which category's exit rules are you following? Ambiguity = incomplete understanding | If still ambiguous → skip the stock; mis-categorization is the #1 investor mistake |
+| F3 | Fast grower's PEG > 1.5 but story still compelling | Reduce position 50%; re-verify growth rate with latest 2 quarters | If growth deceleration confirmed → exit fully; hope is not a thesis |
+| F4 | Stalwart appreciated 30-50% and you want to hold for more | 🛑 SELL — Take profit and rotate; stalwarts are not tenbagger candidates | If you can't find a better alternative → move to cash, don't stretch the thesis |
+| F5 | Insider buying absent for 6+ months in a "neglected" stock | Check whether institutional ownership is rising → the edge may be gone | If institutional coverage expanding → the neglected-stock alpha is already captured |
+| F6 | You bought on a tip without doing your own research | 🔴 STOP — Sell immediately if you can't articulate the two-minute drill | If you can't explain the thesis in 120 seconds → you don't own an investment, you own a gamble |
+| F7 | Company announces diworsification (expansion outside competence) | Reduce position; management is destroying value, not creating it | If diworsification is major (acquisition in unrelated field) → exit fully |
+| F8 | Cyclical at apparent "low P/E" looks cheap | 🛑 DANGER — Low P/E at earnings peak = sell signal, not buy signal | Verify: are earnings at cyclical peak? If yes → exit; if trough → buy |
+
+## Risk Control / Exit
 - **Sell when the story changes**: Not when the price drops -- when the fundamental thesis breaks. "If the story's intact, the price decline is a buying opportunity" [1st-L]
 - **Category-specific exits**: Stalwarts at 30-50% gain; cyclicals when business cycle peaks; fast growers when growth rate decelerates [1st-L]
 - **Never sell because of market predictions**: "If you spend 13 minutes a year on economics, you've wasted 10 minutes" [1st-T]
-- **Avoid "the next IBM"**: Buying a stock because it's "the next [famous company]" is a recipe for overpaying for mediocrity [1st-L]
 - **Risk = permanent capital loss, not volatility**: Same as Buffett, but Lynch was more willing to accept volatility in exchange for growth [1st-L]
 
 ## Performance
