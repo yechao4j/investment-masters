@@ -38,21 +38,6 @@ Find hidden patterns in noisy data through mathematical models, hire scientists 
 - **Leverage as amplifier**: Medallion uses estimated 5-12.5x leverage because individual bets are small and diversified -- the aggregate portfolio is far less risky than any single position
 - **Automatic rebalancing**: Continuous, algorithmic rebalancing with no human intervention. Speed is an edge
 
-### Failure Mode Encoding (if-then fallback table)
-
-> **阈值统一**：所有信号衰减判断统一使用 60-day rolling Sharpe vs in-sample Sharpe 基准。Step 3 的 "3-month" 已对齐为 "60-day"。
-
-| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
-|---|------------------|----------------|--------------------------|
-| F1 | 60-day rolling Sharpe drops below 50% of in-sample Sharpe for a signal | Reduce that signal's risk allocation by 50% | If 60-day Sharpe drops below 0 → kill signal immediately; no gradual wind-down |
-| F2 | Cross-strategy correlation spikes above 0.5 (12-month rolling pairwise avg) during normal markets | Reduce total portfolio exposure by 30%; correlation is the enemy of diversification | If correlation remains >0.5 for 5+ trading days → cut to minimum volatility target (25% of normal); the system is no longer diversified |
-| F3 | Data feed corrupted / stale prices / NaN outputs from model | 🔴 STOP — Halt automated trading for affected instruments; switch to backup data source | If backup also fails → move to cash for affected positions within 1 hour; do not trade on bad data |
-| F4 | Portfolio drawdown exceeds 5% in a single day | Reduce all positions by 40%; re-examine whether regime has shifted | If drawdown reaches 10% in a week → reduce to 20% of normal exposure; the model's assumptions about stationarity are likely violated |
-| F5 | You want to override the model based on "gut feel" or "market narrative" | 🔴 STOP — Do NOT override. The model is the decision-maker; human override is the #1 enemy of systematic returns | If the override is based on an observable structural break (exchange closure, regulatory halt) → temporary pause only until data normalizes; never directional override |
-| F6 | A signal that worked for 2+ years suddenly stops producing positive returns | Verify: is this normal decay or a structural break? Check data quality, market microstructure changes | If data is clean and microstructure unchanged → the signal has been discovered by others; kill it and allocate risk budget to new research |
-| F7 | You are tempted to scale a strategy beyond its capacity constraint | 🔴 STOP — Calculate: at current AUM, is market impact >20% of expected return? If yes, growth destroys the edge | If the strategy works but cannot scale → keep it at current size; allocate overflow capital to new signal research, not to inflating existing positions |
-| F8 | Model output suggests a position size that would exceed 2% of daily volume for that instrument | Cap position size at 1.5% of daily volume; market impact cost is nonlinear above 2% | If even 1.5% of daily volume exceeds the signal's expected return after costs → the signal cannot be traded at this scale; reduce allocation or find more liquid instruments |
-
 ### Risk Control / Exit
 - **Signal decay triggers exit**: If a pattern stops working (declining statistical significance), the model drops it automatically. No emotional attachment to "convictions"
 - **Correlation monitoring**: Constantly monitors cross-strategy correlation; reduces exposure when correlations spike unexpectedly (e.g., during crises when "everything correlates to 1")
@@ -121,7 +106,7 @@ If you want to apply the Renaissance approach, start here and climb. Each step i
 - **Checkpoint**: Can the system place and exit trades without manual intervention for 20 consecutive trading days? If no, stop. RenTec's edge depends on removing human override
 
 ### Step 3: Add signal decay monitoring (1 month)
-- Track rolling 60-day Sharpe for your signal. Set an automatic rule: if 60-day Sharpe drops below 50% of the in-sample Sharpe for two consecutive months, halve position size
+- Track rolling 3-month Sharpe for your signal. Set an automatic rule: if 3-month Sharpe drops below 50% of the 12-month average for two consecutive months, halve position size
 - **Checkpoint**: Does the system automatically reduce exposure when the signal weakens? If no, you are relying on human judgment to cut losing strategies -- this is exactly what RenTec avoids
 
 ### Step 4: Diversify across signals (3-6 months)
