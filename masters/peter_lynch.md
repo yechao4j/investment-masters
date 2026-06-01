@@ -125,45 +125,39 @@ Find tenbaggers by observing the world around you -- buy what you know, verify w
 - **Institutional blind spots create alpha**: Small companies with zero analyst coverage are where the amateur edge is real
 - **The two-minute drill forces clarity**: If you can't explain it simply, you don't understand it well enough to invest
 
-### 🚫 Anti-Pattern Blacklist (Do-Not-Do)
-
-| # | Anti-Pattern | Why It Fails | What to Do Instead |
-|---|-------------|-------------|-------------------|
-| B1 | Buy a product you like without checking financials | "Invest in what you know" ≠ buy what you like; liking ≠ profitable business | Run PEG + debt/equity + insider buying before any purchase |
-| B2 | Copy Lynch's 1,400-stock portfolio | His alpha came from breadth × small edge (Grinold's Fundamental Law), not replicable for individuals | Hold 5-10 concentrated positions; use category-specific sizing |
-| B3 | Chase tenbaggers and ignore small losses | Survivorship bias: the wins get attention, the losses are forgotten | Track win rate; expect 40-60% of picks to underperform |
-| B4 | Assume the neglected-stock effect still works as in 1977-1990 | Information is far more available today; the amateur edge is smaller | Verify: is institutional coverage still low? If not, edge is gone |
-| B5 | Buy a terrible business because you know it well | Knowing a bad business doesn't make it a good investment (Lynch's airline mistake) | If the business model is structurally flawed → skip regardless of familiarity |
-| B6 | Buy "the next [famous company]" | Second-rate companies stay second-rate; you're overpaying for mediocrity | Buy the leader at a fair price, not the imitator at a cheap price |
-| B7 | Sell because of market predictions | "If you spend 13 minutes a year on economics, you've wasted 10 minutes" | Sell only when the story changes (thesis breaks), not on macro forecasts |
-| B8 | Hold a stalwart hoping for tenbagger returns | Stalwarts return 30-50% then stall; they are NOT tenbagger candidates | Take profit at 30-50% and rotate into better opportunities |
+### What to Avoid
+- **"Invest in what you know" ≠ buy what you like**: Liking a product is step one; verifying the financials is the actual work. Most people stop at step one
+- **The 1,400-stock contradiction**: Lynch held 1,400+ stocks but advised individuals to own 5-10. His alpha came from breadth × small edge (Grinold's Fundamental Law), not from a handful of brilliant picks -- this is not replicable for individuals
+- **Survivorship bias**: The tenbaggers get all the attention; the many small losses are forgotten. Lynch himself noted that his win rate was not 100%
+- **Period dependence**: The neglected stock effect was strongest in 1977-1990; information is far more available today, making the amateur edge smaller
+- **Don't buy what you know is bad**: Knowing a terrible business well doesn't make it a good investment (Lynch's airline mistake)
 
 ## Implementation Priority Ladder
 
 ### Step 1: Master the six categories (1-2 weeks)
 - Classify every stock you own or are considering into one of the six Lynch categories
 - Write down the specific exit criteria for each category before buying
-- 🔴 **CHECKPOINT · STOP**: Can you correctly classify 10 random stocks and state the appropriate exit rule for each? If not → re-read the categories; do NOT proceed to Step 2
+- **Checkpoint**: Can you correctly classify 10 random stocks and state the appropriate exit rule for each? If not, re-read the categories
 
 ### Step 2: Build a GARP screener (1-2 months)
 - Screen for PEG < 1, earnings growth 15-30%, debt/equity < 0.5, market cap < $5B, analyst coverage ≤ 3
 - Cross-reference with insider buying data (SEC Form 4)
-- 🔴 **CHECKPOINT · STOP**: Does your screener produce 20-50 candidates you can research? If 500+ → tighten filters; if <5 → loosen them; do NOT skip validation
+- **Checkpoint**: Does your screener produce 20-50 candidates you can research? If it produces 500, tighten filters; if < 5, loosen them
 
 ### Step 3: Do the real-world homework (ongoing)
 - For each screener hit: visit the store/website, try the product, talk to employees if possible
 - Run the two-minute drill -- can you explain the thesis in 120 seconds?
-- 🔴 **CHECKPOINT · STOP**: Can you articulate the thesis more clearly than the last earnings call transcript? If not → you haven't done enough homework; do NOT buy
+- **Checkpoint**: Can you articulate the thesis more clearly than the last earnings call transcript? If not, you haven't done enough homework
 
 ### Step 4: Construct a categorized portfolio (3-6 months)
 - Allocate by category: fast growers = 40-50%, stalwarts = 20-30%, cyclicals/turnarounds/asset plays = remainder
 - Maximum 5-10 positions for individual investors (NOT 1,400)
-- 🔴 **CHECKPOINT · STOP**: Does each position have a written thesis with category label and exit trigger? If not → you're guessing, not investing; do NOT hold uncategorized positions
+- **Checkpoint**: Does each position have a written thesis with category label and exit trigger? If not, you're guessing, not investing
 
 ### Step 5: Enforce category-specific exits (ongoing)
 - Stalwart up 30-50%? Sell and rotate. Fast grower growth decelerating? Reduce. Cyclical at peak earnings? Exit
 - Never sell because of market predictions -- only when the story changes
-- 🔴 **CHECKPOINT · STOP**: Have you sold anything in the last year because of a market forecast rather than a thesis change? If yes → you're not following the discipline; revert to category-specific exit rules
+- **Checkpoint**: Have you sold anything in the last year because of a market forecast rather than a thesis change? If yes, you're not following the discipline
 
 ## Actionable Decision Frameworks
 
