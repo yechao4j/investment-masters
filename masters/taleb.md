@@ -39,6 +39,18 @@ Position for tail events -- lose small repeatedly, win enormously rarely -- and 
 - **Tail-risk hedging cost is insurance premium**: Accept the "bleed" -- the steady small cost of out-of-the-money options is insurance, not waste. Like fire insurance on a house, you don't cancel it because the house hasn't burned down yet
 - **Time horizon for the tail**: The strategy requires patience -- years of small losses, then one event pays for everything. Universa's 2008 and 2020 payoffs each dwarfed a decade of bleed. Capital must be locked up long enough for the tail to arrive
 
+### Failure Mode Encoding (if-then fallback table)
+
+| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
+|---|------------------|----------------|--------------------------|
+| F1 | Tail hedges bleeding for 3+ years and you want to cancel them | 🔴 STOP — Recalculate: has the convexity payoff math changed, or are you just tired of paying? | If annual cost >5% of portfolio → reduce notional; if <5% → hold; canceling insurance before the fire is the turkey's logic |
+| F2 | You are tempted to add a "moderate risk" position (e.g., investment-grade corporates, 60/40 blend) | Apply via negativa: does removing it improve portfolio antifragility? | If the position is not extreme safety (Treasuries/cash) or extreme convex speculation (bounded downside OTM options) → do not add; the middle is where fragility hides |
+| F3 | Market drops 30%+ and you want to sell your safe assets to "buy the dip" | 🔴 STOP — The safe side exists to guarantee survival, not to fund speculation | If you want exposure → use profits from tail hedges that have paid off; never touch the 85-90% safety bucket |
+| F4 | Your risk model (VaR, mean-variance) says portfolio risk is "low" | Replace VaR with CVaR; stress-test under Pareto-distributed 5-sigma and 10-sigma scenarios | If CVaR >15% of portfolio or Pareto stress produces >30% drawdown → the portfolio is fragile regardless of what VaR says |
+| F5 | A manager/advisor recommends a strategy but has no personal capital at risk | Reject the advice — no skin in the game = no accountability | If you cannot verify personal downside exposure → treat the recommendation as noise, not signal |
+| F6 | You are sizing the speculative tail larger than 15% of portfolio | 🔴 STOP — The barbell requires 85-90% safety; exceeding 15% speculative violates the survival constraint | If the "speculative" portion grows due to gains → rebalance: take profits, rebuild hedges, restore the 85-90/10-15 split |
+| F7 | Empirica-style doubt: "what if I'm right about tails but wrong about timing?" | Verify fund structure: investor lock-up ≥3 years, no redemption pressure, bleed budgeted as insurance | If your capital is short-term or you face redemption pressure → exit the strategy; being right + wrong timing = Empirica |
+
 ### Risk Control / Exit
 - **Never blow up**: The #1 rule. If you can't recover, the loss is infinite. This is why the safe side of the barbell (85-90%) exists -- it guarantees survival through any storm
 - **Ludic fallacy**: Real life is not a casino -- you can't define the rules in advance, so don't build models that assume you can. Risk models based on known probability distributions will always miss the unknown unknowns
