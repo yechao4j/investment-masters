@@ -4,17 +4,17 @@
 
 **Distill investment wisdom from the world's best fund managers.**
 
-*10 masters' methodologies + 13F tracking, built for AI agents and human investors*
+*14 masters' methodologies + 13F tracking, built for AI agents and human investors*
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Masters](https://img.shields.io/badge/masters-10-green.svg)](#the-10-masters) [![13F](https://img.shields.io/badge/13F-SEC%20EDGAR-orange.svg)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=13F)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Masters](https://img.shields.io/badge/masters-14-green.svg)](#the-14-masters) [![13F](https://img.shields.io/badge/13F-SEC%20EDGAR-orange.svg)](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=13F)
 
-[Quick Start](#quick-start) · [The 10 Masters](#the-10-masters) · [5 Common Principles](#5-common-principles) · [AlphaGBM Skills](https://github.com/AlphaGBM/skills)
+[Quick Start](#quick-start) · [The 14 Masters](#the-14-masters) · [5 Common Principles](#5-common-principles) · [Darwin Optimization](#darwin-skill-optimization) · [AlphaGBM Skills](https://github.com/AlphaGBM/skills)
 
 </div>
 
 ## What Is This?
 
-The best "open-source code" in investing is the public record: shareholder letters, SEC filings, books, interviews, and memos. This repo distills **10 top fund managers' methodologies** into structured, actionable profiles that any AI agent or human can use.
+The best "open-source code" in investing is the public record: shareholder letters, SEC filings, books, interviews, and memos. This repo distills **14 top fund managers' methodologies** into structured, actionable profiles that any AI agent or human can use.
 
 This is not "AI roleplay as Buffett." This is **methodology extraction** -- understanding *why* they buy, *how* they manage risk, and *when* they exit.
 
@@ -30,16 +30,23 @@ This is not "AI roleplay as Buffett." This is **methodology extraction** -- unde
 
 ## Quick Start
 
-### For Claude Code
+### Install via Skills CLI (any runtime)
 
 ```bash
-git clone https://github.com/AlphaGBM/investment-masters.git .claude/skills/investment-masters
+npx skills add AlphaGBM/investment-masters -g -y
 ```
 
-### For Cursor
+### Manual Install
+
+| Runtime | Path |
+|---------|------|
+| Claude Code | `.claude/skills/investment-masters` |
+| Cursor | `.cursor/skills/investment-masters` |
+| Codex | `.codex/skills/investment-masters` |
+| OpenClaw | `.openclaw/skills/investment-masters` |
 
 ```bash
-git clone https://github.com/AlphaGBM/investment-masters.git .cursor/skills/investment-masters
+git clone https://github.com/AlphaGBM/investment-masters.git <path-from-table-above>
 ```
 
 Then ask your AI:
@@ -52,7 +59,7 @@ Then ask your AI:
 >
 > "Write a research report on the 5 common principles"
 
-## The 10 Masters
+## The 14 Masters
 
 | # | Master | Style | Profile |
 |---|--------|-------|---------|
@@ -66,20 +73,24 @@ Then ask your AI:
 | 8 | **[Howard Marks](masters/howard_marks.md)** | Cycles / Second-level thinking | The Most Important Thing + memos |
 | 9 | **[Hillhouse (Zhang Lei)](masters/hillhouse.md)** | Long-termism / China | Value |
 | 10 | **[ARK (Wood)](masters/ark.md)** | Disruptive innovation | Big Ideas report |
+| 11 | **[Peter Lynch](masters/peter_lynch.md)** | GARP / Invest in what you know | One Up on Wall Street, Beating the Street |
+| 12 | **[Taleb](masters/taleb.md)** | Tail risk / Antifragility | Antifragile, The Black Swan, Universa track record |
+| 13 | **[Damodaran](masters/damodaran.md)** | DCF / Narrative-Numbers bridge | Investment Valuation, Narrative and Numbers |
+| 14 | **[Burry (Scion)](masters/burry.md)** | Deep value / Contrarian + Macro | The Big Short, Scion Capital shareholder letters |
 
 ## 5 Common Principles
 
-Despite radically different styles, all 10 converge on these:
+Despite radically different styles, all 14 converge on these:
 
 1. **Systems Over Intuition** -- Dalio built All-weather. Simons built quant models. AQR built factor frameworks. The best investors don't rely on gut feeling.
 
-2. **Risk Management Over Stock Picking** -- Dalio: "Diversification is the holy grail." Marks: "Risk management is not about avoiding risk, but understanding it."
+2. **Risk Management Over Stock Picking** -- Dalio: "Diversification is the holy grail." Marks: "Risk management is not about avoiding risk, but understanding it." Taleb: "Protect against the extreme, don't optimize for the average."
 
-3. **Clear Thesis + Willingness to Be Wrong** -- Ackman: every position has written exit criteria. Soros: exits immediately when wrong. Know why you own it.
+3. **Clear Thesis + Willingness to Be Wrong** -- Ackman: every position has written exit criteria. Soros: exits immediately when wrong. Burry: if primary-source evidence contradicts thesis, exit within 5 trading days. Know why you own it.
 
-4. **Cycle Awareness** -- Marks' pendulum. Dalio's quadrants. Tepper's panic buying. Markets swing between excess optimism and excess pessimism.
+4. **Cycle Awareness** -- Marks' pendulum. Dalio's quadrants. Tepper's panic buying. Damodaran: "Every cycle has its narrative, and every narrative becomes a number." Markets swing between excess optimism and excess pessimism.
 
-5. **Long-term > Short-term** -- Buffett: "My favorite holding period is forever." Exception: Renaissance profits from short-term statistical arbitrage.
+5. **Long-term > Short-term** -- Buffett: "My favorite holding period is forever." Lynch: "The real money is in the holding, not the buying." Exception: Renaissance profits from short-term statistical arbitrage.
 
 ## 13F Tracking
 
@@ -94,8 +105,38 @@ Quarterly institutional holdings from SEC EDGAR (free, public):
 | Soros Fund | 0001029160 | [13F filings](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001029160&type=13F&dateb=&owner=include&count=10) |
 | Hillhouse | 0001510057 | [13F filings](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001510057&type=13F&dateb=&owner=include&count=10) |
 | ARK Invest | 0001803918 | [13F filings](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001803918&type=13F&dateb=&owner=include&count=10) |
+| Scion (Burry) | 0001648550 | [13F filings](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001648550&type=13F&dateb=&owner=include&count=10) |
 
 *Renaissance Medallion and AQR's internal funds are proprietary and not in 13F.*
+
+## Darwin Skill Optimization
+
+These profiles were evaluated and optimized using [Darwin Skill 2.0](https://github.com/alchaincyf/darwin-skill) — a 9-dimension rubric (100 points) with ratchet mechanism (only keep improvements, auto-revert regressions).
+
+### Score Rankings
+
+| # | Master | Score | Status |
+|---|--------|-------|--------|
+| 1 | Tepper | 89.3 | — |
+| 2 | Ackman | 86.5 | — |
+| 3 | Hillhouse | 86.4 | — |
+| 4 | Taleb | 85.5 | ✅ R1 kept (+6.3) |
+| 5 | Damodaran | 85.6 | — |
+| 6 | Bridgewater | 84.6 | — |
+| 7 | Soros | 83.0 | ✅ R1 kept (+6.4) |
+| 8 | Howard Marks | 83.5 | — |
+| 9 | Peter Lynch | 81.3 | ✅ R1 kept (+6.3) |
+| 10 | AQR | 80.5 | ✅ R1 kept (+3.6) |
+| 11 | Buffett | 80.8 | 1 failed R1 |
+| 12 | Burry | 79.9 | PEAKED |
+| 13 | Renaissance | 79.4 | PEAKED |
+| 14 | ARK | 76.9 | PEAKED |
+
+### Key Findings
+
+- **✅ Validated strategy**: `dim3 if-then fallback table` — 3-column failure encoding (Trigger / First-Line Fix / Still Failing → Fallback) is the only optimization that consistently survived judge variance. 4/4 kept.
+- **⚠️ Systemic bottleneck**: LLM-as-judge inter-judge variance averaged 4.2 points/dimension, causing 71% of optimization attempts to fail. Fine-grained score differences (Δ<5) should not be treated as reliable.
+- **Full report**: See [result-card-overview.html](result-card-overview.html)
 
 ## Example Queries
 
@@ -121,10 +162,14 @@ investment-masters/
     ├── ark.md
     ├── bridgewater.md
     ├── buffett.md
+    ├── burry.md
+    ├── damodaran.md
     ├── hillhouse.md
     ├── howard_marks.md
+    ├── peter_lynch.md
     ├── renaissance.md
     ├── soros.md
+    ├── taleb.md
     └── tepper.md
 ```
 

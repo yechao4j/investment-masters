@@ -1,0 +1,27 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode
+2026-06-01T19:00	cf3e77f	peter_lynch	-	75.0	baseline	dim3=7,dim4=7,dim9=7	失败模式叙述化/无视觉标记/反模式散落	dry_run
+2026-06-01T19:00	cf3e77f	soros	-	76.6	baseline	dim5=7,dim8=7	反身性抽象/LLM难执行	dry_run
+2026-06-01T19:00	cf3e77f	aqr	-	76.9	baseline	dim3=8,dim8=7	缺深度自失败案例/需代码基础设施	dry_run
+2026-06-01T19:00	cf3e77f	ark	-	76.9	baseline	dim3=7,dim8=7	S曲线拐点未量化/利率敏感性fallback缺	dry_run
+2026-06-01T19:00	cf3e77f	renaissance	-	79.4	baseline	dim3=8,dim8=7	信号衰减阈值不一致	dry_run
+2026-06-01T19:00	cf3e77f	burry	-	79.9	baseline	dim5=8,dim8=7	远低于NCAV未量化/Framework4低实用价值	dry_run
+2026-06-01T19:00	cf3e77f	taleb	-	79.2	baseline	dim3=7,dim7=8	失败模式叙述化/Recent Views含非投资内容	dry_run
+2026-06-01T19:00	cf3e77f	buffett	-	80.8	baseline	dim3=7,dim4=8	失败模式非trigger-action/无视觉标记	dry_run
+2026-06-01T19:00	cf3e77f	howard_marks	-	83.5	baseline	dim3=8,dim6=7	二阶思维门控太定性	dry_run
+2026-06-01T19:00	cf3e77f	bridgewater	-	84.6	baseline	dim3=8,dim4=8	部分失败模式仍叙述/缺视觉标记	dry_run
+2026-06-01T19:00	cf3e77f	damodaran	-	85.6	baseline	dim3=8,dim9=8	缺完整估值推演/DCF范围过宽fallback缺	dry_run
+2026-06-01T19:00	cf3e77f	hillhouse	-	86.4	baseline	dim8=8	missionary vs mercenary判断太主观	dry_run
+2026-06-01T19:00	cf3e77f	ackman	-	86.5	baseline	dim6=7	单一数据源/无脚本	dry_run
+2026-06-01T19:00	cf3e77f	tepper	-	89.3	baseline	dim6=7	一手源最少/公开写作有限	dry_run
+2026-06-01T19:05	791b7bf	peter_lynch	75.0	81.3	keep	dim3	if-then fallback table (8 failure modes)	dry_run
+2026-06-01T19:08	e9f8f9b	peter_lynch	81.3	80.1	revert	dim4+dim9	视觉标记+黑名单合并导致dim2/dim8降	dry_run
+2026-06-01T19:12	41d721f	peter_lynch	81.3	75.9	revert	dim4	仅视觉标记/评估偏差大/dim5被多扣	dry_run
+2026-06-01T19:20	af982b0	soros	76.6	83.0	keep	dim5	量化阈值Framework1+消除软化措辞	dry_run
+2026-06-01T19:25	a034552	aqr	76.9	80.5	keep	dim3	if-then fallback table (6 failure modes) + remove softening	dry_run
+2026-06-01T19:18	52ea8d8	ark	76.9	70.2	revert	dim3	judge方差大/dim5被压5分/dim8被压	dry_run
+2026-06-01T19:19	ebbe0aa	ark	76.9	76.35	revert	dim3	双judge平均76.35<76.9/dim8拖累/dim3确认提升	dry_run
+2026-06-01T19:22	8a151d7	taleb	79.2	85.5	keep	dim3	if-then fallback table (7 failure modes F1-F7) / dual-judge avg	dry_run
+2026-06-01T19:27	76d6b6e	renaissance	79.4	73.65	revert	dim3	双judge平均73.65<79.4/dim3确认9/10/其他维度judge方差压分/dry_run
+2026-06-01T19:30	aa1e260	burry	79.9	72.7	revert	dim5	双judge平均72.7<79.9/Framework1量化+Framework4替换/judge方差压其他维度/dry_run
+2026-06-01T19:35	3ea2f33	buffett	80.8	75.95	revert	dim3	双judge平均75.95<80.8/dim3确认8-9/10/judge方差dim8=7vs9/dim9=5vs8/dry_run
+2026-06-01T19:40	d034a5c	burry	79.9	70.25	revert	dim3	双judge平均70.25<79.9/dim3确认9/10/J2 dim1=4荒谬(子文件无frontmatter设计)/judge方差dim1=7vs4/dim2=8vs6/dry_run

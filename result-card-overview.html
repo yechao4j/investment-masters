@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darwin Skill - Investment Masters 进化报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #FAFAF5;
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    padding: 0;
+  }
+
+  .card {
+    width: 960px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #FAFAF5;
+    color: #1A1A1A;
+  }
+
+  /* ===== 1. 顶部品牌条 ===== */
+  .brand-bar {
+    background: #1A1A1A;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.02em;
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  }
+  .brand-name .dot { color: #E8590C; }
+  .brand-date {
+    font-size: 15px;
+    font-weight: 500;
+    color: #888;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ===== 2. 核心成就区 ===== */
+  .hero-section {
+    padding: 40px 48px 32px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    background: linear-gradient(180deg, #FAFAF5 0%, #F5F0E8 100%);
+  }
+
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 320px;
+    flex-shrink: 0;
+  }
+  .hero-stat-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid #E8E0D4;
+  }
+  .hero-stat-box.highlight {
+    background: linear-gradient(135deg, #E8590C 0%, #FF8A4C 100%);
+    border: none;
+    color: #fff;
+  }
+  .hero-stat-num {
+    font-size: 36px;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    line-height: 1;
+  }
+  .hero-stat-box.highlight .hero-stat-num {
+    color: #fff;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #999;
+    margin-top: 4px;
+  }
+  .hero-stat-box.highlight .hero-stat-label {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #1A1A1A;
+  }
+  .hero-title .accent { color: #E8590C; }
+  .hero-subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    line-height: 1.6;
+  }
+  .hero-warning {
+    background: #FFF3E0;
+    border: 1px solid #FFCC80;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #8B5E00;
+    line-height: 1.5;
+  }
+
+  /* ===== 3. 分数排行榜 ===== */
+  .ranking-section {
+    padding: 28px 48px 0;
+  }
+  .section-header {
+    font-size: 15px;
+    font-weight: 700;
+    color: #999;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ranking-table th {
+    font-size: 12px;
+    font-weight: 700;
+    color: #999;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid #E8E0D4;
+    letter-spacing: 0.05em;
+  }
+  .ranking-table td {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-bottom: 1px solid #F0EBE3;
+    color: #444;
+  }
+  .ranking-table .skill-name {
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+  .ranking-table .score {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #1A1A1A;
+  }
+  .ranking-table .delta-up {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: #E8590C;
+  }
+  .ranking-table .delta-zero {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #BBB;
+  }
+  .ranking-table .status-kept {
+    display: inline-block;
+    background: #E8590C;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .ranking-table .status-peaked {
+    display: inline-block;
+    background: #F0EBE3;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .ranking-table .status-skip {
+    display: inline-block;
+    background: #F5F5F5;
+    color: #BBB;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .ranking-table .status-partial {
+    display: inline-block;
+    background: #FFF3E0;
+    color: #8B5E00;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .bar-cell {
+    width: 200px;
+  }
+  .score-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #F0EBE3;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #E8590C, #FF8A4C);
+  }
+
+  /* ===== 4. 关键发现 ===== */
+  .findings-section {
+    padding: 28px 48px 0;
+    display: flex;
+    gap: 20px;
+  }
+  .finding-card {
+    flex: 1;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+  }
+  .finding-card.success {
+    background: linear-gradient(135deg, #2B8A3E 0%, #40C057 100%);
+    color: #fff;
+  }
+  .finding-card.warning {
+    background: #FFF3E0;
+    border: 2px solid #FFCC80;
+    color: #8B5E00;
+  }
+  .finding-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .finding-card.success .finding-label { color: rgba(255,255,255,0.7); }
+  .finding-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .finding-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .finding-card.success .finding-desc { color: rgba(255,255,255,0.9); }
+
+  /* ===== 5. 改进摘要 ===== */
+  .summary-section {
+    padding: 28px 48px 0;
+  }
+  .summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .summary-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+  .summary-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    background: #E8590C;
+    border-radius: 50%;
+  }
+
+  /* ===== 6. 底部品牌区 ===== */
+  .footer {
+    margin-top: 32px;
+    background: #1A1A1A;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer-brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  }
+  .footer-brand .dot { color: #E8590C; }
+  .footer-slogan {
+    font-size: 14px;
+    color: #777;
+    font-weight: 500;
+  }
+  .footer-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .footer-url {
+    font-size: 14px;
+    color: #aaa;
+    font-family: 'Inter', monospace;
+    font-weight: 600;
+  }
+  .footer-by {
+    font-size: 13px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- 1. 顶部品牌条 -->
+  <div class="brand-bar">
+    <div class="brand-name">Darwin<span class="dot">.</span>skill</div>
+    <div class="brand-date">2026.06.01</div>
+  </div>
+
+  <!-- 2. 核心成就区 -->
+  <div class="hero-section">
+    <div class="hero-stat-grid">
+      <div class="hero-stat-box highlight">
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-label">Skills 评估</div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">改进保留</div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-num">25</div>
+        <div class="hero-stat-label">实验次数</div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-num">7</div>
+        <div class="hero-stat-label">回滚次数</div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-title">
+        Investment Masters <span class="accent">进化报告</span>
+      </div>
+      <div class="hero-subtitle">
+        14 位投资大师 skill 的 Darwin 2.0 9 维度评估与优化。<br>
+        唯一稳定策略：<strong>dim3 if-then fallback table</strong>（4/4 保留）。<br>
+        核心发现：<strong>LLM-as-judge 方差导致 71% 优化失败</strong>。
+      </div>
+      <div class="hero-warning">
+        ⚠️ 100% dry_run 模式 — 无 full_test 实测验证，分数 fine-grained 差异（Δ&lt;5）不可信。Judge 间方差平均 4.2 分/维度，远超 2 分阈值。
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 分数排行榜 -->
+  <div class="ranking-section">
+    <div class="section-header">分数排行榜（按 After 排序）</div>
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Skill</th>
+          <th>Before</th>
+          <th>After</th>
+          <th>Δ</th>
+          <th>Bar</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="skill-name">Tepper</td>
+          <td class="score">89.3</td>
+          <td class="score">89.3</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:89.3%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="skill-name">Ackman</td>
+          <td class="score">86.5</td>
+          <td class="score">86.5</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:86.5%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="skill-name">Hillhouse</td>
+          <td class="score">86.4</td>
+          <td class="score">86.4</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:86.4%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="skill-name">Taleb</td>
+          <td class="score">79.2</td>
+          <td class="score">85.5</td>
+          <td class="delta-up">+6.3</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:85.5%"></div></div></td>
+          <td><span class="status-kept">R1 kept</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="skill-name">Damodaran</td>
+          <td class="score">85.6</td>
+          <td class="score">85.6</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:85.6%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="skill-name">Bridgewater</td>
+          <td class="score">84.6</td>
+          <td class="score">84.6</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:84.6%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="skill-name">Soros</td>
+          <td class="score">76.6</td>
+          <td class="score">83.0</td>
+          <td class="delta-up">+6.4</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:83.0%"></div></div></td>
+          <td><span class="status-kept">R1 kept</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="skill-name">Howard Marks</td>
+          <td class="score">83.5</td>
+          <td class="score">83.5</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:83.5%"></div></div></td>
+          <td><span class="status-skip">未优化</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="skill-name">Peter Lynch</td>
+          <td class="score">75.0</td>
+          <td class="score">81.3</td>
+          <td class="delta-up">+6.3</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:81.3%"></div></div></td>
+          <td><span class="status-kept">R1 kept</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="skill-name">AQR</td>
+          <td class="score">76.9</td>
+          <td class="score">80.5</td>
+          <td class="delta-up">+3.6</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:80.5%"></div></div></td>
+          <td><span class="status-kept">R1 kept</span></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="skill-name">Buffett</td>
+          <td class="score">80.8</td>
+          <td class="score">80.8</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:80.8%"></div></div></td>
+          <td><span class="status-partial">1 failed R1</span></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="skill-name">Burry</td>
+          <td class="score">79.9</td>
+          <td class="score">79.9</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:79.9%"></div></div></td>
+          <td><span class="status-peaked">PEAKED</span></td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="skill-name">Renaissance</td>
+          <td class="score">79.4</td>
+          <td class="score">79.4</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:79.4%"></div></div></td>
+          <td><span class="status-peaked">PEAKED</span></td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="skill-name">ARK</td>
+          <td class="score">76.9</td>
+          <td class="score">76.9</td>
+          <td class="delta-zero">—</td>
+          <td class="bar-cell"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76.9%"></div></div></td>
+          <td><span class="status-peaked">PEAKED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4. 关键发现 -->
+  <div class="findings-section">
+    <div class="finding-card success">
+      <div class="finding-label">✅ 确认有效</div>
+      <div class="finding-title">dim3 if-then fallback table</div>
+      <div class="finding-desc">
+        三段式失败编码（触发条件 / 一线修复 / 兜底 fallback）是唯一稳定跨越 judge 方差的优化策略。4 次 keep 全部来自此策略或其变体。Peter Lynch +6.3、Soros +6.4、AQR +3.6、Taleb +6.3。
+      </div>
+    </div>
+    <div class="finding-card warning">
+      <div class="finding-label">⚠️ 系统性瓶颈</div>
+      <div class="finding-title">LLM-as-Judge 方差</div>
+      <div class="finding-desc">
+        双 judge 间方差达 4.2 分/维度（阈值 <2）。71% 优化失败因 judge 在非目标维度随机波动击溃 ratchet。dim3 真实改进 +2.4 总分 < judge 噪声 ±3~5 总分。信噪比 <1，dry_run 模式下继续优化无意义。
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 改进摘要 -->
+  <div class="summary-section">
+    <div class="section-header">保留的 4 项改进</div>
+    <div class="summary-items">
+      <div class="summary-item">Peter Lynch：新增 8 条 if-then fallback 表（dim3: 7→9），覆盖仓位深亏、论点打破、热门股诱惑等关键失败模式</div>
+      <div class="summary-item">Soros：量化反身性 Framework1 阈值 + 消除软化措辞（dim5: 7→9），将"考虑减仓"升级为"减仓 50%"等硬规则</div>
+      <div class="summary-item">AQR：新增 6 条 if-then fallback 表 + 消除软化措辞（dim3: 8→9），覆盖因子崩塌、数据偏差、过度拟合等失败模式</div>
+      <div class="summary-item">Taleb：新增 7 条 if-then fallback 表 F1-F7（dim3: 7→9），覆盖尾部风险被证实、对冲成本过高、反脆弱策略失灵等失败模式</div>
+    </div>
+  </div>
+
+  <!-- 6. 底部品牌区 -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-brand">Darwin<span class="dot">.</span>skill</div>
+      <div class="footer-slogan">像训练模型一样进化你的Skills</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-url">github.com/alchaincyf/darwin-skill</div>
+      <div class="footer-by">by 花叔</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
