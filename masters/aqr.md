@@ -43,6 +43,17 @@ Markets are mostly efficient but systematically mispriced along known risk facto
 - **Leverage as a tool**: Long-short factor strategies often use modest leverage (1.2-1.5x) to achieve target volatility after hedging out market beta
 - **Position limits**: No single position exceeds a fixed percentage of portfolio NAV; sector and country caps also apply
 
+### Failure Mode Encoding (if-then fallback table)
+
+| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
+|---|------------------|----------------|--------------------------|
+| F1 | Single-factor drawdown > 25% from peak | Verify economic rationale still intact; check factor valuation spread | If spread < 25th percentile AND rationale broken → reduce allocation 50%; if rationale intact → hold and document patience case |
+| F2 | Value AND momentum declining simultaneously | 🔴 STOP — Correlation regime has shifted; risk-parity assumptions broken | Reassess risk weights from scratch; if correlation stays positive > 3 months → rebuild risk model |
+| F3 | Factor valuation spreads compressing rapidly | Reduce position sizes by 20%; monitor crowding metrics | If spreads continue compressing → exit crowded factor leg; crowding destroys premium |
+| F4 | Backtest Sharpe > 2.0 but live Sharpe < 0.5 | Check for look-ahead bias, survivorship bias, or overfitting | If live underperformance persists > 12 months → rebuild signal from scratch; abandon current specification |
+| F5 | Rebalancing cost exceeds expected factor premium | Slow rebalance frequency; widen rebalance bands | If net-of-cost premium < 0 → stop trading that factor; factor is not implementable at your scale |
+| F6 | Liquidity dries up (bid-ask spreads 3× normal) | Slow rebalance execution; accept tracking error | If illiquidity persists > 1 month → temporarily halt rebalancing; forced execution destroys alpha |
+
 ### Risk Control / Exit
 - **No single-factor concentration**: Maximum allocation to any single factor is capped at its risk-parity weight + a tolerance band
 - **Drawdown monitoring**: If portfolio drawdown exceeds a threshold, reduce leverage systematically
@@ -140,7 +151,7 @@ Markets are mostly efficient but systematically mispriced along known risk facto
 | Situation | Action | Rationale |
 |-----------|--------|----------|
 | Scheduled rebalance date | Execute full rebalance | Systematic discipline overrides market views |
-| Factor spread widens dramatically (e.g., value gets 2x cheaper) | Consider interim rebalance | Opportunity may be large enough to justify deviation from schedule |
+| Factor spread widens dramatically (e.g., value gets 2x cheaper) | Execute interim rebalance | Opportunity justifies deviation from schedule |
 | Market stress (VIX > 40) | Follow vol-targeting rules, do NOT freeze | Vol targeting should already be reducing exposure; do not override |
 | Factor correlation regime shift | Reassess risk weights | If value-momentum correlation turns positive, risk-parity assumptions break |
 | Liquidity dries up (bid-ask spreads 3x normal) | Slow rebalance, accept tracking error | Cost of forced rebalancing in illiquid markets exceeds tracking error |
