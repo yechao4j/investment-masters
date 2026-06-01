@@ -36,6 +36,18 @@ Find what the market has catastrophically mispriced by reading what nobody reads
 - **No formal Kelly criterion**: Burry sizes by conviction level and structural analysis, not by mathematical optimization. The CDS position size was limited only by how much banks would write
 - **Rapid rotation possible**: 2024-2025 showed ability to enter and exit positions within one quarter (NVDA flash trade), a departure from his historical long-holding pattern
 
+### Failure Mode Encoding (if-then fallback table)
+
+| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
+|---|------------------|----------------|--------------------------|
+| F1 | Position down >30% but primary-source evidence still supports mispricing | Re-read the original thesis documents. Recalculate max loss. If bounded downside intact → hold | If new primary-source evidence contradicts thesis → exit within 5 trading days |
+| F2 | Investor redemption requests during drawdown | Activate Gates / lock-up provisions immediately | If no Gates exist → liquidate lowest-conviction 20% to meet redemptions; do NOT sell the core thesis position |
+| F3 | Structural catalyst you expected becomes impossible (e.g., regulatory change kills the re-pricing mechanism) | 🔴 STOP — Exit. The thesis has broken, not just the price | If partially exited → deploy remaining capital to cash, not to a new thesis |
+| F4 | Timeline exceeded by >50% (expected 1 year, now 18+ months with no catalyst) | Re-read ALL primary sources with fresh eyes. Has the mispricing corrected while you weren't looking? | If mispricing persists but catalyst is gone → reduce to 50% position; if mispricing itself has corrected → exit 100% |
+| F5 | Tempted to take a naked short position | 🔴 STOP — Naked short = unbounded downside. This violates "heads I win, tails I don't lose much" | If you must express a bearish view → buy puts (defined risk only). Never sell naked |
+| F6 | Opposition and mockery reinforcing your conviction rather than testing it (Cassandra trap) | Write down 3 specific facts that would prove you WRONG. If you cannot name any → your framework is unfalsifiable | If after 30 days no disconfirming evidence would change your mind → reduce position 30%; you are running on ego, not analysis |
+| F7 | Cash reserve below 10% and no catastrophic mispricing visible | 🔴 STOP — Do not deploy into mediocre opportunities | Sell lowest-conviction position to restore cash to 20-40%. Cash is ammunition, not cowardice |
+
 ### Risk Control / Exit
 - **Bounded downside by structure**: Choose instruments where the maximum loss is known in advance (CDS premiums = max loss; long stock = max loss = cost basis). Never take positions where downside is unbounded
 - **Gate mechanisms**: When facing investor redemptions during the CDS dark period, Burry implemented gates to protect the fund from forced liquidation. This was the single most important structural decision of the trade [1st-L][2nd-L]
