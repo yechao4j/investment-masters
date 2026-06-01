@@ -126,13 +126,13 @@ If you want to apply the Burry approach, start here and climb. Each step is a pr
 ## Actionable Decision Frameworks
 
 ### Framework 1: Mispricing Severity Assessment
-| Signal | Quantitative Threshold | Size Allocation | Rationale |
-|--------|----------------------|-----------------|-----------|
-| Price < 0.5× NCAV, debt/equity < 0.3 | Catastrophic | 15-25% of portfolio | Market values operating business at negative; rarest, highest-conviction tier |
-| Price < 0.7× NCAV with structural catalyst (event date within 12 months) | Significant | 10-15% | Catalyst provides timeline certainty; catalyst type: ARM reset, buyback authorization, regulatory mandate |
-| Price < intrinsic value (DCF mid-point), no catalyst | Moderate | 5-10% | Catalyst may emerge; size reflects uncertainty of timing |
-| Market price near intrinsic value but passive flow reversal signal (top-10 S&P weight >35% + 3-month outflow >$50B) | Structural | 3-5% hedge | Not security-level mispricing; portfolio-level tail hedge via OTM puts on indices |
-| Price above intrinsic value and you want to short | Not a Burry trade | 0% | Naked short = unbounded downside; violates "heads I win, tails I don't lose much" structural rule |
+| Signal | Severity | Action |
+|--------|----------|--------|
+| Market price below NCAV with no debt | Catastrophic mispricing | Full conviction size (15-25% of portfolio) |
+| Market price below intrinsic value with structural catalyst | Significant mispricing | High conviction size (10-15%) |
+| Market price below intrinsic value, no catalyst | Moderate mispricing | Medium size (5-10%); catalyst may emerge |
+| Market price near intrinsic value but market structure risk | Structural, not security-level | Hedge or thematic position (3-5%), not concentrated bet |
+| Market price above intrinsic value and you want to short | Not a Burry trade | Do not short. Burry-style asymmetry requires bounded downside, which naked shorts do not provide |
 
 ### Framework 2: Endurance Decision Protocol
 1. Is the thesis still intact (primary-source evidence still supports the mispricing)? → YES: Hold. The pain is the price
@@ -150,14 +150,11 @@ If you want to apply the Burry approach, start here and climb. Each step is a pr
 | Retail investor with daily liquidity | Incompatible | Daily NAV visibility creates maximum temptation to exit during drawdowns |
 | Pension fund with annual review | Partially compatible | Requires exceptional communication and pre-commitment to drawdown tolerance |
 
-### Framework 4: Position Exit Decision Matrix
-| Condition | Action | Threshold |
-|-----------|--------|-----------|
-| Price reaches ≥90% of intrinsic value estimate | Sell 50-100% | The mispricing has corrected; remaining upside < 10% |
-| Structural catalyst invalidated (e.g., expected event cancelled) | Exit 100% within 5 trading days | Thesis broken, not just price moving against you |
-| Holding period exceeds expected timeline by >50% with no catalyst progress | Re-evaluate: if primary-source evidence still supports mispricing → hold at reduced size (cut 30%); if not → exit | Being right ≠ being profitable; timeline erosion signals possible analytical error |
-| Drawdown >30% from entry AND thesis intact | Hold; do not reduce | This is the cost of being right early; the CDS trade was -20% to -30% for 2+ years before payoff |
-| Investor redemption pressure forces liquidation | Use Gates; if no Gates, prioritize selling the most liquid position first to protect illiquid core thesis | This is the scenario that killed Scion's investor relationships — structural protection must be established before entry |
+### Framework 4: When to Post (and Delete)
+1. Are you communicating a genuine structural risk that others are ignoring? → Post
+2. Are you venting frustration or seeking validation? → Do not post
+3. Does the post reveal position-level detail that could affect execution? → Do not post
+4. Will you be willing to stand behind this statement in 12 months? → If no, do not post. If you post and later delete, the internet remembers. Deletion does not undo disclosure
 
 ## Systematic Equivalent
 
