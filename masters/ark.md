@@ -58,17 +58,6 @@ Identify technologies at the S-curve adoption inflection point, size aggressivel
 - **Rebalancing into weakness**: Trim positions that have appreciated significantly and add to positions that have declined -- if the innovation thesis is intact. This "buy the dip, sell the rip" is systematic, not ad hoc [1st-L]
 - **No maximum position size**: ARKK's top position has exceeded 15% at times. There is no hard cap if the thesis justifies the weight [1st-T]
 
-### Failure Mode Encoding (if-then fallback table)
-
-| # | Trigger Condition | First-Line Fix | Still Failing → Fallback |
-|---|------------------|----------------|--------------------------|
-| F1 | Position down 40%+ and you want to average down | 🔴 STOP — Verify convergence score unchanged AND revenue still accelerating | If either deteriorated → reduce to half position; do NOT add |
-| F2 | Revenue growth decelerating (YoY acceleration turning negative) | Check if S-curve has shifted from exponential to linear phase | If growth rate declining 2+ consecutive quarters → reduce position; if <20% YoY → exit |
-| F3 | 10-year yield rises >100bps in a single quarter | Calculate portfolio duration sensitivity; reduce high-duration positions by 20% | If yield >5% and still rising → maximum 50% innovation exposure; hedge duration |
-| F4 | Convergence score drops (company loses platform alignment) | Re-score the company; identify which platform(s) it no longer touches | If score drops ≥2 points → exit regardless of price; the multi-platform thesis is broken |
-| F5 | Company cash runway < 18 months and not yet profitable | 🔴 STOP — Verify funding path (secondary offering, partnership revenue, IP licensing) | If no credible funding path within 6 months → exit; pre-profit without runway = bankruptcy risk |
-| F6 | "Thesis intact" reflex when price drops — you default to holding without re-examination | Force a written thesis audit: convergence score, revenue acceleration, S-curve position, competitive moat — all four must pass | If you cannot articulate all four in writing → you are rationalizing, not analyzing; reduce position 50% |
-
 ### Risk Control / Exit
 
 - **Thesis-based exits only**: Sell when the innovation thesis breaks -- not when the price drops. ARK added to Roku, CRISPR, and Coinbase during 2022 drawdowns because the adoption curves remained intact [1st-T]
