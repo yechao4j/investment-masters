@@ -137,27 +137,27 @@ Find tenbaggers by observing the world around you -- buy what you know, verify w
 ### Step 1: Master the six categories (1-2 weeks)
 - Classify every stock you own or are considering into one of the six Lynch categories
 - Write down the specific exit criteria for each category before buying
-- **Checkpoint**: Can you correctly classify 10 random stocks and state the appropriate exit rule for each? If not, re-read the categories
+- 🔴 **CHECKPOINT · STOP**: Can you correctly classify 10 random stocks and state the appropriate exit rule for each? If not, re-read the categories
 
 ### Step 2: Build a GARP screener (1-2 months)
 - Screen for PEG < 1, earnings growth 15-30%, debt/equity < 0.5, market cap < $5B, analyst coverage ≤ 3
 - Cross-reference with insider buying data (SEC Form 4)
-- **Checkpoint**: Does your screener produce 20-50 candidates you can research? If it produces 500, tighten filters; if < 5, loosen them
+- 🔴 **CHECKPOINT · STOP**: Does your screener produce 20-50 candidates you can research? If it produces 500, tighten filters; if < 5, loosen them
 
 ### Step 3: Do the real-world homework (ongoing)
 - For each screener hit: visit the store/website, try the product, talk to employees if possible
 - Run the two-minute drill -- can you explain the thesis in 120 seconds?
-- **Checkpoint**: Can you articulate the thesis more clearly than the last earnings call transcript? If not, you haven't done enough homework
+- 🔴 **CHECKPOINT · STOP**: Can you articulate the thesis more clearly than the last earnings call transcript? If not, you haven't done enough homework
 
 ### Step 4: Construct a categorized portfolio (3-6 months)
 - Allocate by category: fast growers = 40-50%, stalwarts = 20-30%, cyclicals/turnarounds/asset plays = remainder
 - Maximum 5-10 positions for individual investors (NOT 1,400)
-- **Checkpoint**: Does each position have a written thesis with category label and exit trigger? If not, you're guessing, not investing
+- 🔴 **CHECKPOINT · STOP**: Does each position have a written thesis with category label and exit trigger? If not, you're guessing, not investing
 
 ### Step 5: Enforce category-specific exits (ongoing)
 - Stalwart up 30-50%? Sell and rotate. Fast grower growth decelerating? Reduce. Cyclical at peak earnings? Exit
 - Never sell because of market predictions -- only when the story changes
-- **Checkpoint**: Have you sold anything in the last year because of a market forecast rather than a thesis change? If yes, you're not following the discipline
+- 🔴 **CHECKPOINT · STOP**: Have you sold anything in the last year because of a market forecast rather than a thesis change? If yes, you're not following the discipline
 
 ## Actionable Decision Frameworks
 
